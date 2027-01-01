@@ -563,6 +563,43 @@ class StatisticsViewModelTest {
         }
     }
 
+    @Test
+    fun storedCountsFinishedBooksAndPaceModeFlowIntoTheDashboard() = runBlocking {
+        val scope = CoroutineScope(Dispatchers.Unconfined + Job())
+        try {
+            val today = LocalDate.parse("2026-06-30")
+            val noonToday = today.atTime(12, 0).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+            val finishedAt = today.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+            val vm = StatisticsViewModel(
+                repository = FakeStatisticsRepository(
+                    snapshot(day("2026-06-28", 1_000, 300.0), day("2026-06-29", 2_000, 100.0)).copy(
+                        finishedBooks = listOf(
+                            StatisticsFinishedBook("alpha", "Alpha", null, completedAtMillis = finishedAt),
+                        ),
+                    ),
+                ),
+                settings = MutableStateFlow(StatisticsTargetSettings()),
+                updateSettings = {},
+                resetMinutes = MutableStateFlow(0),
+                dateProvider = FakeStatisticsDateProvider(today),
+                calculationDispatcher = Dispatchers.Unconfined,
+                coroutineScope = scope,
+                lookupWords = MutableStateFlow(listOf(StatisticsLookupWord("猫", noonToday))),
+                cardsMade = MutableStateFlow(mapOf(today to 2)),
+            )
+            vm.reload()
+
+            val state = vm.uiState.value
+            assertEquals(1, state.lookedUpWords.today)
+            assertEquals(2, state.cardsMade.today)
+            assertEquals(1, state.finishedBooks.thisWeekCount)
+            assertEquals("Alpha", state.finishedBooks.rows.single().title)
+            assertEquals(LocalDate.parse("2026-06-29"), state.currentRange.bestPaceDay?.date)
+        } finally {
+            scope.cancel()
+        }
+    }
+
     private fun viewModel(
         snapshot: StatisticsSnapshot,
         settings: StatisticsTargetSettings = StatisticsTargetSettings(),

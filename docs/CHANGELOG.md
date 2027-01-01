@@ -7,6 +7,7 @@ Release notes for v1.4.0 and earlier are in [CHANGELOG_ARCHIVE.md](CHANGELOG_ARC
 
 ### Added
 
+- **Statistics** now shows your best reading speed, the books you finished this week and all time with their finish dates, the different words you looked up, and the cards you added to Anki.
 - Send your reading to a Michi of your own: add its address in **Settings › Michi** and switch on **Send reading to Michi**. Each reading session goes as a Reading entry with the book's title, when you read it, and how long and how many characters; if a send fails, your reading stays and is sent when it works.
 
 ## [v1.6.0] - 2026-12-21

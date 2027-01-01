@@ -46,6 +46,7 @@ internal data class StatisticsSnapshot(
     val availableYears: List<Int>,
     val skippedCorruptBookIds: Set<String> = emptySet(),
     val readErrors: Map<String, Throwable> = emptyMap(),
+    val finishedBooks: List<StatisticsFinishedBook> = emptyList(),
 )
 
 @Singleton
@@ -92,7 +93,24 @@ internal class AndroidStatisticsRepository(
                 bookContributions = contributions.sortedBy { it.title.lowercase() },
             )
         }
-        StatisticsSnapshot(days, days.map { it.date.year }.distinct().sortedDescending(), stored.corruptBookIds + readErrors.keys, readErrors)
+        val finishedBooks = stored.books.mapNotNull { book ->
+            // A stored value of zero means the book was marked finished without a date.
+            val completed = book.metadata.completed?.value ?: return@mapNotNull null
+            StatisticsFinishedBook(
+                folder = book.folder,
+                title = book.metadata.displayTitle.ifBlank { book.folder },
+                coverPath = book.coverPath,
+                isArchived = book.isArchived,
+                completedAtMillis = completed.takeIf { it > 0L },
+            )
+        }
+        StatisticsSnapshot(
+            days = days,
+            availableYears = days.map { it.date.year }.distinct().sortedDescending(),
+            skippedCorruptBookIds = stored.corruptBookIds + readErrors.keys,
+            readErrors = readErrors,
+            finishedBooks = finishedBooks,
+        )
     }
 
     override suspend fun loadBookStatistics(folder: String): StatisticsBookRecords? =

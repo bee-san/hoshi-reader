@@ -662,6 +662,9 @@ Validation guidance and failure injection methods are in
   selected period and its immediate neighbors. It reuses prepared periods
   while the snapshot, goal, statistics day and locale match. The dashboard
   updates the date, totals and books together when the chart settles.
+  Finished books come from library metadata, looked-up words from
+  `DictionaryLookupHistory`, and cards made from `CardsMadeStore`, which records
+  a count only after Anki confirms each card and never for queued or failed notes.
   Repeated arrow taps adjust a single destination. A cancelled swipe
   preserves the selected bucket.
   `StatisticsBookViewModel` groups live sessions by `StatisticsDay.date` with

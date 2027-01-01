@@ -1,11 +1,14 @@
 package moe.antimony.hoshi.features.statistics
 
+import java.time.Instant
 import java.time.LocalDate
 import java.time.YearMonth
+import java.time.ZoneId
 import java.time.temporal.ChronoUnit
 import java.time.temporal.WeekFields
 import java.util.Locale
 import kotlin.math.roundToInt
+import moe.antimony.hoshi.features.dictionary.DictionaryLookupHistoryMaxEntries
 
 internal fun selectedStatisticsRange(
     mode: StatisticsRangeMode,
@@ -323,4 +326,94 @@ private fun List<Int>.adaptiveHeatLevels(): Map<Int, Int> {
         val level = 1 + (normalizedRank * (ReadingHeatActiveLevelCount - 1)).roundToInt()
         characters to level.coerceIn(1, ReadingHeatActiveLevelCount)
     }.toMap()
+}
+
+/** A day needs at least this much reading before its pace can be the best one. */
+internal const val StatisticsBestPaceMinSeconds = 60.0
+
+/** The fastest reading day within [range]; shorter days are skipped because their pace is noise. */
+internal fun statisticsBestPaceDay(
+    days: List<StatisticsDayAggregate>,
+    range: StatisticsDateRange,
+): StatisticsPaceDay? =
+    days.asSequence()
+        .filter {
+            range.contains(it.date) && it.isActiveReadingDay() &&
+                it.totalCharacters > 0 && it.readingSeconds >= StatisticsBestPaceMinSeconds
+        }
+        .maxByOrNull { it.totalCharacters / it.readingSeconds }
+        ?.let { day ->
+            StatisticsPaceDay(
+                date = day.date,
+                characters = day.totalCharacters,
+                readingSeconds = day.readingSeconds,
+                speedPerHour = averageSpeedPerHour(day.totalCharacters, day.readingSeconds),
+            )
+        }
+
+internal fun statisticsFinishedBooks(
+    finished: List<StatisticsFinishedBook>,
+    today: LocalDate,
+    zone: ZoneId = ZoneId.systemDefault(),
+    locale: Locale = Locale.getDefault(),
+): StatisticsFinishedBooksUi {
+    val week = selectedStatisticsRange(StatisticsRangeMode.Week, today, today, locale = locale)
+    val rows = finished.map { book ->
+        StatisticsFinishedBookRow(
+            folder = book.folder,
+            title = book.title,
+            coverPath = book.coverPath,
+            isArchived = book.isArchived,
+            finishedDate = book.completedAtMillis?.let { Instant.ofEpochMilli(it).atZone(zone).toLocalDate() },
+        )
+    }.sortedWith(
+        compareByDescending<StatisticsFinishedBookRow> { it.finishedDate }.thenBy { it.title.lowercase() },
+    )
+    return StatisticsFinishedBooksUi(
+        thisWeekCount = rows.count { row ->
+            row.finishedDate?.let { date -> week.contains(date) && !date.isAfter(today) } == true
+        },
+        allTimeCount = rows.size,
+        rows = rows,
+    )
+}
+
+/** Counts the remembered lookup words last looked up today, this week and ever. */
+internal fun statisticsLookupWordCounts(
+    words: List<StatisticsLookupWord>,
+    today: LocalDate,
+    resetMinutes: Int = 0,
+    zone: ZoneId = ZoneId.systemDefault(),
+    locale: Locale = Locale.getDefault(),
+): StatisticsCountSummary {
+    val week = selectedStatisticsRange(StatisticsRangeMode.Week, today, today, locale = locale)
+    var todayCount = 0
+    var weekCount = 0
+    words.forEach { word ->
+        val date = word.lookedUpAtMillis?.let { timestamp ->
+            statisticsDateAt(Instant.ofEpochMilli(timestamp), zone, resetMinutes)
+        } ?: return@forEach
+        if (date == today) todayCount += 1
+        if (week.contains(date) && !date.isAfter(today)) weekCount += 1
+    }
+    return StatisticsCountSummary(
+        today = todayCount,
+        thisWeek = weekCount,
+        allTime = words.size,
+        allTimeIsLowerBound = words.size >= DictionaryLookupHistoryMaxEntries,
+    )
+}
+
+/** Cards added to Anki per statistics day. */
+internal fun statisticsCardsMadeCounts(
+    cards: Map<LocalDate, Int>,
+    today: LocalDate,
+    locale: Locale = Locale.getDefault(),
+): StatisticsCountSummary {
+    val week = selectedStatisticsRange(StatisticsRangeMode.Week, today, today, locale = locale)
+    return StatisticsCountSummary(
+        today = cards[today] ?: 0,
+        thisWeek = cards.filterKeys { date -> week.contains(date) && !date.isAfter(today) }.values.sum(),
+        allTime = cards.values.sum(),
+    )
 }

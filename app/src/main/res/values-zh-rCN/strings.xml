@@ -966,6 +966,22 @@
     <string name="statistics_chart_day_pattern">d日</string>
     <string name="statistics_chart_month_pattern">MMMMM</string>
     <string name="statistics_chart_month_year_pattern">yy年M月</string>
+    <string name="statistics_best_speed">最佳速度</string>
+    <string name="statistics_books_finished">读完的书</string>
+    <string name="statistics_books_finished_empty">还没有读完的书。</string>
+    <plurals name="statistics_books_finished_count">
+        <item quantity="other">%1$d 本</item>
+    </plurals>
+    <string name="statistics_finished_on_format">%1$s 读完</string>
+    <string name="statistics_finished_date_unknown" comment="A finished book without a recorded completion date, distinct from the bookshelf editor wording.">日期未知</string>
+    <string name="statistics_words_looked_up">查过的词</string>
+    <string name="statistics_words_caption">不同的词</string>
+    <string name="statistics_words_empty">还没有查过词。</string>
+    <string name="statistics_cards_made">制作的卡片</string>
+    <string name="statistics_cards_caption">已添加到 Anki 的卡片</string>
+    <string name="statistics_cards_empty">还没有制作卡片。</string>
+    <string name="statistics_this_week">本周</string>
+    <string name="statistics_count_at_least_format">%1$s+</string>
     <string name="display_settings_load_failed">无法加载显示与阅读设置，请重试。</string>
     <string name="display_settings_save_failed">无法保存设置，已保留原来的设置。</string>
     <string name="display_settings_auto_switch">跟随系统自动切换</string>
