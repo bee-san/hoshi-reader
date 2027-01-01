@@ -66,6 +66,7 @@ import moe.antimony.hoshi.features.settings.SettingsLoadState
 import moe.antimony.hoshi.features.settings.rememberSettingsLoader
 import moe.antimony.hoshi.features.sasayaki.SasayakiSettings
 import moe.antimony.hoshi.features.settings.AdvancedSettingsView
+import moe.antimony.hoshi.features.michi.MichiSettingsView
 import moe.antimony.hoshi.features.settings.AdvancedDestination
 import moe.antimony.hoshi.features.settings.ExternalLookupView
 import moe.antimony.hoshi.features.settings.SettingsLoader
@@ -625,6 +626,7 @@ private fun SettingsDetailDestination(
         SettingsDetailSection.Backup -> BackupSettingsView(onClose = onClose)
         SettingsDetailSection.BookCoverWallpaper -> BookCoverWallpaperSettingsView(onClose = onClose)
         SettingsDetailSection.ExternalLookup -> ExternalLookupView(profileState, onClose)
+        SettingsDetailSection.Michi -> MichiSettingsView(onClose = onClose, modifier = Modifier.fillMaxSize())
         SettingsDetailSection.Diagnostics -> DiagnosticsView(
             onClose = onClose,
             onOpenRecords = onOpenDiagnosticsRecords,
@@ -662,5 +664,6 @@ private fun SettingsDestination.toSection(): SettingsDetailSection = when (this)
     SettingsDestination.Advanced -> SettingsDetailSection.Advanced
     SettingsDestination.Diagnostics -> SettingsDetailSection.Diagnostics
     SettingsDestination.About -> SettingsDetailSection.About
+    SettingsDestination.Michi -> SettingsDetailSection.Michi
     SettingsDestination.Statistics -> error("This destination has its own handler.")
 }

@@ -26,6 +26,7 @@ Names without an extension are searchable types, not necessarily filenames.
 | EPUB parsing, search text, counts | `epub/EpubBookParser.kt`, `epub/ReaderTextFilter.kt`, `app/src/main/rust/hoshiepub/` (repo root) | Rust/UniFFI parser boundary and Kotlin reader models |
 | Bookshelf, covers | `features/bookshelf/`, `BookCoverThumbnailStore` | Shelf UI/repository and persistent cover derivatives |
 | Reading statistics | `epub/BookStatisticsStore.kt`, `features/statistics/` | Session transactions, archives, aggregation and dashboard state |
+| Send reading to Michi | `features/michi/` | Michi address check, session-to-entry mapping, durable sent marks, background sending and its Settings page |
 | Reader lifecycle, progress, restore | `features/reader/ReaderWebView.kt`, `features/reader/ReaderChapterWebView.kt`, `features/reader/ReaderWebViewStateHolder.kt` | WebView attachment, document generations, navigation and accepted position |
 | Reader page turns | `ReaderPageTurnHost`, `ReaderPageTurnTouchListener`, `ReaderPageSheet`, `ReaderPageTurnRenderer`, `ReaderPageSnapshot`, `ReaderChapterPreview` in `features/reader/` | Single-page drag, reversible preview, drawing and handoff to navigation |
 | Reader page counts and position labels | `ReaderPageCounter`, `ReaderPageMeasurementCoordinator`, `ReaderPageMeasurementScheduler`, `ReaderPageMeasurer`, `ReaderPageMeasurementResources`, `ReaderPageIndex`, `ReaderPageCountRepository` in `features/reader/` | Reader-scoped measurement, layout cache and character/page conversion |
