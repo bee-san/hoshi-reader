@@ -993,7 +993,6 @@
         <item quantity="other">%1$d books</item>
     </plurals>
     <string name="statistics_finished_on_format">Finished %1$s</string>
-    <string name="statistics_finished_date_unknown" comment="A finished book without a recorded completion date, distinct from the bookshelf editor wording.">Date unknown</string>
     <string name="statistics_words_looked_up">Words Looked Up</string>
     <string name="statistics_words_caption">Different words</string>
     <string name="statistics_words_empty">No words looked up yet.</string>

@@ -133,7 +133,7 @@ private fun FinishedBookRow(row: StatisticsFinishedBookRow, onClick: () -> Unit)
             Text(
                 row.finishedDate?.let { date ->
                     stringResource(R.string.statistics_finished_on_format, formatStatisticsDate(date))
-                } ?: stringResource(R.string.statistics_finished_date_unknown),
+                } ?: stringResource(R.string.bookshelf_completion_unknown),
                 style = MaterialTheme.typography.bodySmall,
             )
         },

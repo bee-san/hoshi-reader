@@ -973,7 +973,6 @@
         <item quantity="other">%1$d 本</item>
     </plurals>
     <string name="statistics_finished_on_format">%1$s 读完</string>
-    <string name="statistics_finished_date_unknown" comment="A finished book without a recorded completion date, distinct from the bookshelf editor wording.">日期未知</string>
     <string name="statistics_words_looked_up">查过的词</string>
     <string name="statistics_words_caption">不同的词</string>
     <string name="statistics_words_empty">还没有查过词。</string>
