@@ -1475,9 +1475,9 @@
     <string name="michi_send_switch">Send reading to Michi</string>
     <string name="michi_send_switch_hint">Hoshi sends each reading session to this Michi as a Reading entry.</string>
     <string name="michi_send_switch_needs_address">Add an address first.</string>
-    <string name="michi_send_now">Send now</string>
+    <string name="michi_send_now" comment="Michi settings; sends this device’s reading to its Michi now">Send now</string>
     <string name="michi_sending">Sending…</string>
-    <string name="michi_test_connection">Test connection</string>
+    <string name="michi_test_connection" comment="Michi settings; asks the Michi whether it is there">Test connection</string>
     <string name="michi_testing">Asking Michi…</string>
     <string name="michi_test_ok">Michi is there.</string>
     <string name="michi_last_send">Last send</string>
