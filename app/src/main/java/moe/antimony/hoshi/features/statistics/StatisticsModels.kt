@@ -120,6 +120,8 @@ internal data class StatisticsChartPage(
     val summary: StatisticsRangeSummary,
     val selectedBucket: StatisticsDateRange?,
     val distributionRows: List<BookDistributionRow>,
+    /** Fastest reading day in this page's range; absent when no day has enough reading for a pace. */
+    val bestPaceDay: StatisticsPaceDay? = null,
 )
 
 internal data class CurrentRangeStatisticsUi(
@@ -135,6 +137,7 @@ internal data class CurrentRangeStatisticsUi(
     val trendAverageSeconds get() = selected.averageSeconds
     val trendPoints get() = selected.points
     val distributionRows get() = selected.distributionRows
+    val bestPaceDay get() = selected.bestPaceDay
 }
 
 internal data class StatisticsTargetSettingsUi(
@@ -172,6 +175,58 @@ internal data class StatisticsUiState(
     val emptyState: StatisticsEmptyState? = null,
     val history: StatisticsHistoryUi = StatisticsHistoryUi(),
     val loadError: UiText? = null,
+    val finishedBooks: StatisticsFinishedBooksUi = StatisticsFinishedBooksUi(),
+    val lookedUpWords: StatisticsCountSummary = StatisticsCountSummary(),
+    val cardsMade: StatisticsCountSummary = StatisticsCountSummary(),
+)
+
+/** A book marked finished in the library, with the stored completion date when it has one. */
+internal data class StatisticsFinishedBook(
+    val folder: String,
+    val title: String,
+    val coverPath: String?,
+    val isArchived: Boolean = false,
+    /** Null when the book was marked finished without a date. */
+    val completedAtMillis: Long? = null,
+)
+
+/** One remembered lookup word and when it was last looked up. Undated entries are older saves. */
+internal data class StatisticsLookupWord(
+    val text: String,
+    val lookedUpAtMillis: Long?,
+)
+
+/** Different words looked up, with the day, week or lifetime they were last looked up in. */
+internal data class StatisticsCountSummary(
+    val today: Int = 0,
+    val thisWeek: Int = 0,
+    val allTime: Int = 0,
+    /** True when the remembered list is at its limit, so the lifetime count is a minimum. */
+    val allTimeIsLowerBound: Boolean = false,
+) {
+    val hasAny: Boolean get() = allTime > 0
+}
+
+/** The fastest reading day in a period, with the pace it reached. */
+internal data class StatisticsPaceDay(
+    val date: LocalDate,
+    val characters: Int,
+    val readingSeconds: Double,
+    val speedPerHour: Int,
+)
+
+internal data class StatisticsFinishedBookRow(
+    val folder: String,
+    val title: String,
+    val coverPath: String?,
+    val isArchived: Boolean = false,
+    val finishedDate: LocalDate? = null,
+)
+
+internal data class StatisticsFinishedBooksUi(
+    val thisWeekCount: Int = 0,
+    val allTimeCount: Int = 0,
+    val rows: List<StatisticsFinishedBookRow> = emptyList(),
 )
 
 internal sealed interface StatisticsEvent {

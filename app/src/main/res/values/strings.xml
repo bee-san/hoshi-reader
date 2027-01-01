@@ -985,6 +985,22 @@
     <string name="statistics_chart_day_pattern">d</string>
     <string name="statistics_chart_month_pattern">MMMMM</string>
     <string name="statistics_chart_month_year_pattern">MMM yy</string>
+    <string name="statistics_best_speed">Best Speed</string>
+    <string name="statistics_books_finished">Books Finished</string>
+    <string name="statistics_books_finished_empty">No books finished yet.</string>
+    <plurals name="statistics_books_finished_count">
+        <item quantity="one">%1$d book</item>
+        <item quantity="other">%1$d books</item>
+    </plurals>
+    <string name="statistics_finished_on_format">Finished %1$s</string>
+    <string name="statistics_words_looked_up">Words Looked Up</string>
+    <string name="statistics_words_caption">Different words</string>
+    <string name="statistics_words_empty">No words looked up yet.</string>
+    <string name="statistics_cards_made">Cards Made</string>
+    <string name="statistics_cards_caption">Cards added to Anki</string>
+    <string name="statistics_cards_empty">No cards made yet.</string>
+    <string name="statistics_this_week">This Week</string>
+    <string name="statistics_count_at_least_format">%1$s+</string>
     <string name="display_settings_load_failed">Could not load display and reading settings. Please try again.</string>
     <string name="display_settings_save_failed">Could not save the settings. Your previous settings have been kept.</string>
     <string name="display_settings_auto_switch">Automatically Switch with System</string>

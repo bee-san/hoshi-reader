@@ -133,6 +133,12 @@ internal fun StatisticsView(
                         )
                     }
                 }
+                StatisticsFinishedBooksSection(
+                    finishedBooks = uiState.finishedBooks,
+                    onOpenBook = onOpenBook,
+                )
+                StatisticsWordsLookedUpSection(summary = uiState.lookedUpWords)
+                StatisticsCardsMadeSection(summary = uiState.cardsMade)
             },
         )
     }

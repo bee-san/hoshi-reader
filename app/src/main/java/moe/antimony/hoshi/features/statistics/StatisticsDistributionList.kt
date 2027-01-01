@@ -117,8 +117,13 @@ private fun DistributionRow(row: BookDistributionRow, onClick: () -> Unit) {
 
 @Composable
 private fun DistributionCover(row: BookDistributionRow) {
-    val coverSource = remember(row.coverPath) {
-        row.coverPath?.let { path ->
+    StatisticsBookCover(title = row.title, coverPath = row.coverPath)
+}
+
+@Composable
+internal fun StatisticsBookCover(title: String, coverPath: String?) {
+    val coverSource = remember(coverPath) {
+        coverPath?.let { path ->
             runCatching { File(path).toBookCoverSource() }.getOrNull()
         }
     }
@@ -130,7 +135,7 @@ private fun DistributionCover(row: BookDistributionRow) {
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = row.title.firstOrNull()?.uppercase() ?: "",
+            text = title.firstOrNull()?.uppercase() ?: "",
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
@@ -138,7 +143,7 @@ private fun DistributionCover(row: BookDistributionRow) {
         if (coverSource != null) {
             AsyncImage(
                 model = coverSource,
-                contentDescription = row.title,
+                contentDescription = title,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.matchParentSize(),
             )

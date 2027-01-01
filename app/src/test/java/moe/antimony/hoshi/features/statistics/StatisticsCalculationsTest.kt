@@ -1,8 +1,12 @@
 package moe.antimony.hoshi.features.statistics
 
+import java.time.Instant
 import java.time.LocalDate
+import java.time.ZoneId
 import java.util.Locale
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -383,6 +387,185 @@ class StatisticsCalculationsTest {
         assertEquals(LocalDate.parse("2026-06-29"), shiftedStatisticsAnchor(
             StatisticsRangeMode.Week, LocalDate.parse("2026-06-28"), 1, Locale.UK,
         ))
+    }
+
+    @Test
+    fun bestPaceDayPicksTheFastestDayWithinTheRange() {
+        val best = statisticsBestPaceDay(
+            days = listOf(
+                day("2026-06-20", characters = 5_000, seconds = 600.0),
+                day("2026-06-28", characters = 1_000, seconds = 300.0),
+                day("2026-06-29", characters = 2_000, seconds = 100.0),
+                day("2026-06-30", characters = 0, seconds = 0.0),
+            ),
+            range = StatisticsDateRange(LocalDate.parse("2026-06-28"), LocalDate.parse("2026-07-04")),
+        )
+
+        assertEquals(LocalDate.parse("2026-06-29"), best?.date)
+        assertEquals(2_000, best?.characters)
+        assertEquals(100.0, best?.readingSeconds ?: 0.0, 0.0)
+        assertEquals(72_000, best?.speedPerHour)
+    }
+
+    @Test
+    fun bestPaceDayNeedsAtLeastOneMinuteOfReading() {
+        val best = statisticsBestPaceDay(
+            days = listOf(
+                day("2026-06-29", characters = 10, seconds = 5.0),
+                day("2026-06-28", characters = 1_000, seconds = 600.0),
+            ),
+            range = StatisticsDateRange(LocalDate.parse("2026-06-28"), LocalDate.parse("2026-07-04")),
+        )
+
+        assertEquals(LocalDate.parse("2026-06-28"), best?.date)
+        assertEquals(6_000, best?.speedPerHour)
+    }
+
+    @Test
+    fun bestPaceDayCoversTheWholeAllTimeRange() {
+        val best = statisticsBestPaceDay(
+            days = listOf(
+                day("2026-04-15", characters = 3_000, seconds = 1_800.0),
+                day("2026-06-30", characters = 2_000, seconds = 1_800.0),
+            ),
+            range = StatisticsDateRange(LocalDate.parse("2026-04-15"), LocalDate.parse("2026-06-30")),
+        )
+
+        assertEquals(LocalDate.parse("2026-04-15"), best?.date)
+        assertEquals(6_000, best?.speedPerHour)
+    }
+
+    @Test
+    fun bestPaceDayIsAbsentWithoutEnoughReading() {
+        val range = StatisticsDateRange(LocalDate.parse("2026-06-28"), LocalDate.parse("2026-07-04"))
+
+        assertNull(statisticsBestPaceDay(emptyList(), range))
+        assertNull(statisticsBestPaceDay(listOf(day("2026-06-29", characters = 500, seconds = 30.0)), range))
+        assertNull(statisticsBestPaceDay(listOf(day("2026-06-29", characters = 0, seconds = 600.0)), range))
+    }
+
+    @Test
+    fun finishedBooksCountTheCurrentWeekAndSortNewestFirst() {
+        val utc = ZoneId.of("UTC")
+        fun millis(date: String): Long = LocalDate.parse(date).atStartOfDay(utc).toInstant().toEpochMilli()
+        val summary = statisticsFinishedBooks(
+            finished = listOf(
+                StatisticsFinishedBook("a", "Alpha", null, completedAtMillis = millis("2026-06-29")),
+                StatisticsFinishedBook("b", "Beta", null, completedAtMillis = millis("2026-06-20")),
+                StatisticsFinishedBook("c", "Gamma", null, completedAtMillis = null),
+                StatisticsFinishedBook("d", "Delta", null, completedAtMillis = millis("2026-06-30")),
+            ),
+            today = LocalDate.parse("2026-06-30"),
+            zone = utc,
+            locale = Locale.US,
+        )
+
+        assertEquals(2, summary.thisWeekCount)
+        assertEquals(4, summary.allTimeCount)
+        assertEquals(listOf("Delta", "Alpha", "Beta", "Gamma"), summary.rows.map { it.title })
+        assertEquals(LocalDate.parse("2026-06-30"), summary.rows[0].finishedDate)
+        assertEquals(LocalDate.parse("2026-06-20"), summary.rows[2].finishedDate)
+        assertNull(summary.rows[3].finishedDate)
+    }
+
+    @Test
+    fun finishedBooksUseTheLocalDateOfTheCompletion() {
+        val summary = statisticsFinishedBooks(
+            finished = listOf(
+                StatisticsFinishedBook(
+                    "a",
+                    "Alpha",
+                    null,
+                    completedAtMillis = Instant.parse("2026-06-27T23:30:00Z").toEpochMilli(),
+                ),
+            ),
+            today = LocalDate.parse("2026-06-30"),
+            zone = ZoneId.of("Europe/Berlin"),
+            locale = Locale.US,
+        )
+
+        assertEquals(LocalDate.parse("2026-06-28"), summary.rows.single().finishedDate)
+        assertEquals(1, summary.thisWeekCount)
+    }
+
+    @Test
+    fun lookupWordCountsFollowTheLastLookupOfEachWord() {
+        fun millis(instant: String): Long = Instant.parse(instant).toEpochMilli()
+        val counts = statisticsLookupWordCounts(
+            words = listOf(
+                StatisticsLookupWord("猫", millis("2026-06-30T10:00:00Z")),
+                StatisticsLookupWord("犬", millis("2026-06-30T09:00:00Z")),
+                StatisticsLookupWord("鳥", millis("2026-06-29T10:00:00Z")),
+                StatisticsLookupWord("魚", millis("2026-06-20T10:00:00Z")),
+                StatisticsLookupWord("空", null),
+            ),
+            today = LocalDate.parse("2026-06-30"),
+            zone = ZoneId.of("UTC"),
+            locale = Locale.US,
+        )
+
+        assertEquals(2, counts.today)
+        assertEquals(3, counts.thisWeek)
+        assertEquals(5, counts.allTime)
+        assertFalse(counts.allTimeIsLowerBound)
+        assertTrue(counts.hasAny)
+    }
+
+    @Test
+    fun lookupWordCountsRespectTheStatisticsDayReset() {
+        val counts = statisticsLookupWordCounts(
+            words = listOf(StatisticsLookupWord("猫", Instant.parse("2026-06-30T00:30:00Z").toEpochMilli())),
+            today = LocalDate.parse("2026-06-30"),
+            resetMinutes = 60,
+            zone = ZoneId.of("UTC"),
+            locale = Locale.US,
+        )
+
+        assertEquals(0, counts.today)
+        assertEquals(1, counts.thisWeek)
+        assertEquals(1, counts.allTime)
+    }
+
+    @Test
+    fun lookupWordCountsMarkTheLifetimeNumberAsAMinimumAtTheListLimit() {
+        val full = statisticsLookupWordCounts(
+            words = (0 until 1_000).map { index -> StatisticsLookupWord("word-$index", null) },
+            today = LocalDate.parse("2026-06-30"),
+            zone = ZoneId.of("UTC"),
+            locale = Locale.US,
+        )
+        val belowLimit = statisticsLookupWordCounts(
+            words = (0 until 999).map { index -> StatisticsLookupWord("word-$index", null) },
+            today = LocalDate.parse("2026-06-30"),
+            zone = ZoneId.of("UTC"),
+            locale = Locale.US,
+        )
+
+        assertEquals(1_000, full.allTime)
+        assertTrue(full.allTimeIsLowerBound)
+        assertEquals(0, full.today)
+        assertEquals(0, full.thisWeek)
+        assertFalse(belowLimit.allTimeIsLowerBound)
+    }
+
+    @Test
+    fun cardsMadeCountsSumTodayTheCurrentWeekAndAllTime() {
+        val counts = statisticsCardsMadeCounts(
+            cards = mapOf(
+                LocalDate.parse("2026-06-30") to 3,
+                LocalDate.parse("2026-06-29") to 2,
+                LocalDate.parse("2026-06-20") to 5,
+            ),
+            today = LocalDate.parse("2026-06-30"),
+            locale = Locale.US,
+        )
+
+        assertEquals(3, counts.today)
+        assertEquals(5, counts.thisWeek)
+        assertEquals(10, counts.allTime)
+        assertTrue(counts.hasAny)
+        assertFalse(StatisticsCountSummary().hasAny)
+        assertFalse(StatisticsFinishedBooksUi().allTimeCount > 0)
     }
 
     private fun day(

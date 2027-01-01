@@ -156,6 +156,13 @@ android {
         // External releases should trigger a planned upgrade, not break a previously green build.
         informational += setOf("AndroidGradlePluginVersion", "GradleDependency", "NewerVersionAvailable", "OldTargetApi")
     }
+    testOptions {
+        unitTests {
+            // Robolectric renders Compose screens in unit tests, so the statistics screenshot check
+            // runs in CI without an emulator. It needs the merged resources and manifest.
+            isIncludeAndroidResources = true
+        }
+    }
     externalNativeBuild {
         cmake {
             path = file("src/main/cpp/CMakeLists.txt")
@@ -214,6 +221,10 @@ dependencies {
     testImplementation(libs.mockwebserver)
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.robolectric)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.androidx.junit)
     testRuntimeOnly(variantOf(libs.jna) { artifactType("jar") })
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

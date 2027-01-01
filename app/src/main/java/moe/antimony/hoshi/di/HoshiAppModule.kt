@@ -36,6 +36,8 @@ import moe.antimony.hoshi.features.reader.readerDisplaySettingsMigrationSource
 import moe.antimony.hoshi.features.reader.readerSettingsRepository
 import moe.antimony.hoshi.features.sasayaki.SasayakiSettingsRepository
 import moe.antimony.hoshi.features.sasayaki.sasayakiSettingsRepository
+import moe.antimony.hoshi.features.statistics.CardsMadeRecords
+import moe.antimony.hoshi.features.statistics.CardsMadeStore
 import moe.antimony.hoshi.features.statistics.StatisticsSettingsRepository
 import moe.antimony.hoshi.features.statistics.statisticsSettingsRepository
 import moe.antimony.hoshi.features.sync.DriveSyncDataSource
@@ -134,6 +136,10 @@ internal object HoshiAppModule {
         @ApplicationScope applicationScope: CoroutineScope,
         @IoDispatcher ioDispatcher: CoroutineDispatcher,
     ): DictionaryLookupHistory = context.dictionaryLookupHistoryRepository(applicationScope, ioDispatcher)
+
+    @Provides
+    @Singleton
+    fun provideCardsMadeRecords(store: CardsMadeStore): CardsMadeRecords = store
 
     @Provides
     @Singleton

@@ -193,6 +193,46 @@ class StatisticsRepositoryTest {
         assertEquals(0, repository.loadArchiveSummary().bookCount)
     }
 
+    @Test
+    fun snapshotListsFinishedBooksWithTheirCompletionDates() = runBlocking {
+        val files = tempFolder.newFolder("app")
+        val books = BookRepository(files)
+        val finishedAt = 1_782_777_600_000L
+        val finished = books.createBookDirectory("finished")
+        books.saveMetadata(
+            finished,
+            BookMetadata(
+                id = "finished-id",
+                title = "Finished",
+                folder = "finished",
+                lastAccess = 0.0,
+                completed = moe.antimony.hoshi.features.sync.Timestamped(10L, finishedAt),
+            ),
+        )
+        val undated = books.createBookDirectory("undated")
+        books.saveMetadata(
+            undated,
+            BookMetadata(
+                id = "undated-id",
+                title = "Undated",
+                folder = "undated",
+                lastAccess = 0.0,
+                completed = moe.antimony.hoshi.features.sync.Timestamped(10L, 0L),
+            ),
+        )
+        books.createStoredBook("reading-id", "reading", "Still Reading", emptyList())
+
+        val snapshot = books.statisticsRepository().loadSnapshot()
+
+        assertEquals(
+            setOf(
+                StatisticsFinishedBook("finished", "Finished", null, false, finishedAt),
+                StatisticsFinishedBook("undated", "Undated", null, false, null),
+            ),
+            snapshot.finishedBooks.toSet(),
+        )
+    }
+
     private suspend fun BookRepository.createStoredBook(
         id: String,
         folder: String,
