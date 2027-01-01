@@ -28,6 +28,8 @@ import moe.antimony.hoshi.features.bookshelf.bookshelfSettingsRepository
 import moe.antimony.hoshi.features.dictionary.DictionarySettingsRepository
 import moe.antimony.hoshi.features.dictionary.dictionarySettingsRepository
 import moe.antimony.hoshi.features.display.AppDisplaySettingsRepository
+import moe.antimony.hoshi.features.michi.MichiSettingsRepository
+import moe.antimony.hoshi.features.michi.michiSettingsRepository
 import moe.antimony.hoshi.features.display.appDisplaySettingsRepository
 import moe.antimony.hoshi.features.reader.ReaderSettingsRepository
 import moe.antimony.hoshi.features.reader.readerDisplaySettingsMigrationSource
@@ -192,6 +194,11 @@ internal object HoshiAppModule {
     @Singleton
     fun provideStatisticsSettingsRepository(@ApplicationContext context: Context): StatisticsSettingsRepository =
         context.statisticsSettingsRepository()
+
+    @Provides
+    @Singleton
+    fun provideMichiSettingsRepository(@ApplicationContext context: Context): MichiSettingsRepository =
+        context.michiSettingsRepository()
 
     @Provides
     @Singleton

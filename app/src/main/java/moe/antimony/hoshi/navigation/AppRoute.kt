@@ -93,4 +93,5 @@ enum class SettingsDetailSection {
     Backup,
     BookCoverWallpaper,
     ExternalLookup,
+    Michi,
 }

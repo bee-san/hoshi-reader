@@ -741,7 +741,7 @@
     <string name="anki_queue_waiting">等待发送</string>
     <string name="anki_queue_title">待发卡片</string>
     <string name="anki_queue_empty">没有待发卡片</string>
-    <string name="anki_queue_send_now">立即发送</string>
+    <string name="anki_queue_send_now" comment="Anki card queue; sends queued cards to Anki now">立即发送</string>
     <string name="anki_queue_remove">移除卡片</string>
     <string name="anki_queue_remove_title">从队列中移除“%1$s”？</string>
     <string name="anki_queue_paused">等待重新连接原 AnkiConnect 地址。</string>
@@ -1395,4 +1395,20 @@
     <string name="reader_count_words" comment="Reader progress count unit">词</string>
     <string name="reader_count_pages" comment="Reader progress count unit">页</string>
     <string name="reader_page_measurement_failed">无法计算阅读页数</string>
+    <string name="settings_michi">Michi</string>
+    <string name="michi_address">Michi 地址</string>
+    <string name="michi_save_address">保存地址</string>
+    <string name="michi_send_switch">将阅读记录发送到 Michi</string>
+    <string name="michi_send_switch_hint">Hoshi 会把每次阅读会话作为 Reading 记录发送到此 Michi。</string>
+    <string name="michi_send_switch_needs_address">请先添加地址。</string>
+    <string name="michi_send_now" comment="Michi settings; sends this device’s reading to its Michi now">立即发送</string>
+    <string name="michi_sending">正在发送…</string>
+    <string name="michi_test_connection" comment="Michi settings; asks the Michi whether it is there">测试连接</string>
+    <string name="michi_testing">正在询问 Michi…</string>
+    <string name="michi_test_ok">Michi 已连接。</string>
+    <string name="michi_last_send">上次发送</string>
+    <string name="michi_nothing_sent">尚未发送。</string>
+    <string name="michi_last_sent_at">已发送于 %1$s</string>
+    <string name="michi_last_send_failed">上次发送失败。</string>
+    <string name="michi_nothing_lost">数据没有丢失。阅读记录会保留，并在连接恢复后再次发送。</string>
 </resources>

@@ -18,6 +18,8 @@ import moe.antimony.hoshi.features.sasayaki.transcription.LegacySasayakiResource
 import kotlinx.coroutines.CoroutineDispatcher
 import moe.antimony.hoshi.di.IoDispatcher
 import moe.antimony.hoshi.epub.BookRepository
+import moe.antimony.hoshi.epub.BookStatisticsStore
+import moe.antimony.hoshi.features.michi.MichiManager
 import moe.antimony.hoshi.features.bookshelf.BookCoverRecoveryDecoderFactory
 import moe.antimony.hoshi.features.bookshelf.BookCoverFetcher
 import moe.antimony.hoshi.features.bookshelf.BookCoverKeyer
@@ -45,6 +47,8 @@ class HoshiApplication : Application(), Configuration.Provider, SingletonImageLo
     @Inject internal lateinit var workerFactory: HiltWorkerFactory
     @Inject @IoDispatcher internal lateinit var ioDispatcher: CoroutineDispatcher
     @Inject internal lateinit var bookRepository: Lazy<BookRepository>
+    @Inject internal lateinit var statisticsStore: BookStatisticsStore
+    @Inject internal lateinit var michiManager: Lazy<MichiManager>
     @Inject internal lateinit var bookCoverThumbnailStore: Lazy<BookCoverThumbnailStore>
 
     override val workManagerConfiguration: Configuration
@@ -63,6 +67,8 @@ class HoshiApplication : Application(), Configuration.Provider, SingletonImageLo
             bookRepository.get().migrateCacheGroups(cacheDir, noBackupFilesDir.resolve("book-cache-group-v1"))
         }
         applicationScope.launch(ioDispatcher) { updateScheduler.get().sync() }
+        applicationScope.launch { michiManager.get().start() }
+        statisticsStore.onSave = { _, _ -> michiManager.get().onReadingSaved() }
         dictionaryAutoUpdateScheduler.get().registerProcessForegroundChecks()
         googleDriveSyncLifecycle.get().register()
         ankiQueueLifecycle.get().register()

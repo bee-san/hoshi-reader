@@ -5,6 +5,10 @@ Release notes for v1.4.0 and earlier are in [CHANGELOG_ARCHIVE.md](CHANGELOG_ARC
 
 ## [Unreleased]
 
+### Added
+
+- Send your reading to a Michi of your own: add its address in **Settings › Michi** and switch on **Send reading to Michi**. Each reading session goes as a Reading entry with the book's title, when you read it, and how long and how many characters; if a send fails, your reading stays and is sent when it works.
+
 ## [v1.6.0] - 2026-12-21
 
 ### Added

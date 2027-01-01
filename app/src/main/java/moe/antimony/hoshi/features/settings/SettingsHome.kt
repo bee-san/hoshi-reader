@@ -15,6 +15,7 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Style
+import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -35,6 +36,7 @@ internal enum class SettingsDestination(@param:StringRes val labelRes: Int) {
     Appearance(R.string.settings_appearance),
     Behavior(R.string.settings_behavior),
     Statistics(R.string.reader_statistics),
+    Michi(R.string.settings_michi),
     Advanced(R.string.settings_advanced),
     Diagnostics(R.string.settings_diagnostics),
     About(R.string.settings_about),
@@ -107,6 +109,7 @@ private fun SettingsGlyph(destination: SettingsDestination) {
         SettingsDestination.Appearance -> Icons.Rounded.FormatSize
         SettingsDestination.Behavior -> Icons.Rounded.TouchApp
         SettingsDestination.Statistics -> HoshiIcons.Statistics
+        SettingsDestination.Michi -> Icons.Rounded.Sync
         SettingsDestination.Advanced -> Icons.Rounded.Build
         SettingsDestination.Diagnostics -> Icons.Rounded.BugReport
         SettingsDestination.About -> Icons.Rounded.Info

@@ -754,7 +754,7 @@
     <string name="anki_queue_waiting">Waiting to Send</string>
     <string name="anki_queue_title">Queued Cards</string>
     <string name="anki_queue_empty">No Queued Cards</string>
-    <string name="anki_queue_send_now">Send Now</string>
+    <string name="anki_queue_send_now" comment="Anki card queue; sends queued cards to Anki now">Send Now</string>
     <string name="anki_queue_remove">Remove Card</string>
     <string name="anki_queue_remove_title">Remove “%1$s” from the queue?</string>
     <string name="anki_queue_paused">Waiting for the original AnkiConnect address.</string>
@@ -1468,4 +1468,21 @@
     <string name="reader_count_words" comment="Reader progress count unit">Words</string>
     <string name="reader_count_pages" comment="Reader progress count unit">Pages</string>
     <string name="reader_page_measurement_failed">Could not calculate reader pages</string>
+    <string name="settings_michi">Michi</string>
+    <string name="michi_address">Michi address</string>
+    <string name="michi_address_placeholder" translatable="false">https://michi.example.com</string>
+    <string name="michi_save_address">Save address</string>
+    <string name="michi_send_switch">Send reading to Michi</string>
+    <string name="michi_send_switch_hint">Hoshi sends each reading session to this Michi as a Reading entry.</string>
+    <string name="michi_send_switch_needs_address">Add an address first.</string>
+    <string name="michi_send_now" comment="Michi settings; sends this device’s reading to its Michi now">Send now</string>
+    <string name="michi_sending">Sending…</string>
+    <string name="michi_test_connection" comment="Michi settings; asks the Michi whether it is there">Test connection</string>
+    <string name="michi_testing">Asking Michi…</string>
+    <string name="michi_test_ok">Michi is there.</string>
+    <string name="michi_last_send">Last send</string>
+    <string name="michi_nothing_sent">Nothing sent yet.</string>
+    <string name="michi_last_sent_at">Sent %1$s</string>
+    <string name="michi_last_send_failed">Last send failed.</string>
+    <string name="michi_nothing_lost">Nothing was lost. Your reading is kept, and it is sent when it works.</string>
 </resources>
