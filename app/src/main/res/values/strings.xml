@@ -754,7 +754,7 @@
     <string name="anki_queue_waiting">Waiting to Send</string>
     <string name="anki_queue_title">Queued Cards</string>
     <string name="anki_queue_empty">No Queued Cards</string>
-    <string name="anki_queue_send_now">Send Now</string>
+    <string name="anki_queue_send_now" comment="Anki card queue; sends queued cards to Anki now">Send Now</string>
     <string name="anki_queue_remove">Remove Card</string>
     <string name="anki_queue_remove_title">Remove “%1$s” from the queue?</string>
     <string name="anki_queue_paused">Waiting for the original AnkiConnect address.</string>

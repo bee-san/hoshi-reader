@@ -741,7 +741,7 @@
     <string name="anki_queue_waiting">等待发送</string>
     <string name="anki_queue_title">待发卡片</string>
     <string name="anki_queue_empty">没有待发卡片</string>
-    <string name="anki_queue_send_now">立即发送</string>
+    <string name="anki_queue_send_now" comment="Anki card queue; sends queued cards to Anki now">立即发送</string>
     <string name="anki_queue_remove">移除卡片</string>
     <string name="anki_queue_remove_title">从队列中移除“%1$s”？</string>
     <string name="anki_queue_paused">等待重新连接原 AnkiConnect 地址。</string>
