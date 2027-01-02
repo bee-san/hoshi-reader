@@ -17,11 +17,15 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import moe.antimony.hoshi.di.DefaultDispatcher
+import moe.antimony.hoshi.features.dictionary.DictionaryLookupHistory
 import moe.antimony.hoshi.features.reader.ReaderSettingsRepository
 import moe.antimony.hoshi.features.sync.SyncReloadScheduler
 import moe.antimony.hoshi.R
@@ -39,6 +43,8 @@ internal class StatisticsViewModel internal constructor(
     private val dateProvider: StatisticsDateProvider,
     private val calculationDispatcher: CoroutineDispatcher,
     private val coroutineScope: CoroutineScope?,
+    private val lookupWords: Flow<List<StatisticsLookupWord>> = flowOf(emptyList()),
+    private val cardsMade: Flow<Map<LocalDate, Int>> = flowOf(emptyMap()),
 ) : ViewModel() {
     @Inject
     constructor(
@@ -46,6 +52,8 @@ internal class StatisticsViewModel internal constructor(
         settingsRepository: StatisticsSettingsRepository,
         readerSettingsRepository: ReaderSettingsRepository,
         dateProvider: StatisticsDateProvider,
+        lookupHistory: DictionaryLookupHistory,
+        cardsMadeRecords: CardsMadeRecords,
         @DefaultDispatcher calculationDispatcher: CoroutineDispatcher,
     ) : this(
         repository = repository,
@@ -55,6 +63,10 @@ internal class StatisticsViewModel internal constructor(
         dateProvider = dateProvider,
         calculationDispatcher = calculationDispatcher,
         coroutineScope = null,
+        lookupWords = lookupHistory.state
+            .map { state -> state.entries.map { entry -> StatisticsLookupWord(entry.text, entry.timestampMillis) } }
+            .distinctUntilChanged(),
+        cardsMade = cardsMadeRecords.counts,
     )
 
     private val scope: CoroutineScope
@@ -105,7 +117,8 @@ internal class StatisticsViewModel internal constructor(
                     var lastSnapshot: StatisticsSnapshot? = null
                     var lastLocale: Locale? = null
                     var lastState: StatisticsUiState? = null
-                    combine(snapshot, settings, confirmedSelection, isLoading) { snapshot, settings, selection, isLoading ->
+                    val counts = combine(lookupWords, cardsMade) { words, cards -> StatisticsCounts(words, cards) }
+                    combine(snapshot, settings, confirmedSelection, isLoading, counts) { snapshot, settings, selection, isLoading, counts ->
                         withContext(calculationDispatcher) {
                             val locale = Locale.getDefault()
                             val previous = lastState?.takeIf {
@@ -118,6 +131,10 @@ internal class StatisticsViewModel internal constructor(
                                 selection = selection,
                                 isLoading = isLoading,
                                 previous = previous,
+                                zone = dateProvider.zoneId,
+                                lookupWords = counts.lookupWords,
+                                cardsMade = counts.cardsMade,
+                                locale = locale,
                             ).also {
                                 lastState = it
                                 lastSnapshot = snapshot
@@ -285,12 +302,21 @@ private data class StatisticsSelectionState(
     val targetError: UiText? = null,
 )
 
+private data class StatisticsCounts(
+    val lookupWords: List<StatisticsLookupWord>,
+    val cardsMade: Map<LocalDate, Int>,
+)
+
 private fun buildStatisticsUiState(
     loadedSnapshot: StatisticsSnapshot?,
     settings: StatisticsTargetSettings,
     selection: StatisticsSelectionState,
     isLoading: Boolean,
     previous: StatisticsUiState? = null,
+    zone: ZoneId = ZoneId.systemDefault(),
+    lookupWords: List<StatisticsLookupWord> = emptyList(),
+    cardsMade: Map<LocalDate, Int> = emptyMap(),
+    locale: Locale = Locale.getDefault(),
 ): StatisticsUiState {
     val snapshot = loadedSnapshot ?: StatisticsSnapshot(days = emptyList(), availableYears = emptyList())
     val today = selection.today
@@ -323,6 +349,7 @@ private fun buildStatisticsUiState(
             summary = if (bucket == null) summary else aggregateRange(detailDays, settings),
             selectedBucket = bucket,
             distributionRows = distributionRows(detailDays),
+            bestPaceDay = if (bucket == null) statisticsBestPaceDay(days, range) else null,
         )
     }
     return StatisticsUiState(
@@ -343,6 +370,9 @@ private fun buildStatisticsUiState(
         },
         currentRange = CurrentRangeStatisticsUi(rangeMode, pageCount, selectedPage, pages),
         history = previous?.history ?: statisticsHistorySummary(snapshot.days, today, settings),
+        finishedBooks = statisticsFinishedBooks(snapshot.finishedBooks, today, zone, locale),
+        lookedUpWords = statisticsLookupWordCounts(lookupWords, today, selection.resetMinutes ?: 0, zone, locale),
+        cardsMade = statisticsCardsMadeCounts(cardsMade, today, locale),
         emptyState = previous?.emptyState ?: StatisticsEmptyState(
             hasAnyStatistics = snapshot.days.isNotEmpty(),
             hasPartialReadError = snapshot.skippedCorruptBookIds.isNotEmpty(),

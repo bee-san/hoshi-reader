@@ -47,7 +47,7 @@ import moe.antimony.hoshi.features.settings.settingsSegment
 import moe.antimony.hoshi.features.settings.SettingsSection
 import moe.antimony.hoshi.features.settings.SettingsNavigationRow
 
-private const val GitHubRepositoryUrl = "https://github.com/bee-san/Hoshi-Reader-Android"
+private const val GitHubRepositoryUrl = "https://github.com/bee-san/hoshi-reader"
 private const val UpstreamRepositoryUrl = "https://github.com/HuangAntimony/Hoshi-Reader-Android"
 
 @Composable

@@ -4,8 +4,8 @@
 
 ![Platform](https://img.shields.io/badge/platform-Android-lightgrey)
 ![License](https://img.shields.io/badge/license-GPLv3-blue)
-[![Download](https://img.shields.io/github/downloads/bee-san/Hoshi-Reader-Android/total?label=download)](https://github.com/bee-san/Hoshi-Reader-Android/releases)
-[![Latest download](https://img.shields.io/github/downloads/bee-san/Hoshi-Reader-Android/latest/total?label=latest%20download)](https://github.com/bee-san/Hoshi-Reader-Android/releases/latest)
+[![Download](https://img.shields.io/github/downloads/bee-san/hoshi-reader/total?label=download)](https://github.com/bee-san/hoshi-reader/releases)
+[![Latest download](https://img.shields.io/github/downloads/bee-san/hoshi-reader/latest/total?label=latest%20download)](https://github.com/bee-san/hoshi-reader/releases/latest)
 
 **English** | [简体中文](README.zh-CN.md)
 
@@ -99,7 +99,7 @@ This project brings [Hoshi Reader](https://github.com/Manhhao/Hoshi-Reader) to A
 
 ## Download Hoshi Reader Android APK
 
-Download the latest Hoshi Reader Android APK from this fork's [GitHub Releases](https://github.com/bee-san/Hoshi-Reader-Android/releases/latest).
+Download the latest Hoshi Reader Android APK from this fork's [GitHub Releases](https://github.com/bee-san/hoshi-reader/releases/latest).
 
 Hoshi Reader Android requires Android 8.0 or later.
 
@@ -110,7 +110,7 @@ See [docs/CHANGELOG.md](docs/CHANGELOG.md) for released changes and work under U
 
 ## Feature Requests
 
-Submit ideas and describe your reading use case in this repository's [Issues](https://github.com/bee-san/Hoshi-Reader-Android/issues).
+Submit ideas and describe your reading use case in this repository's [Issues](https://github.com/bee-san/hoshi-reader/issues).
 
 ## Support Development
 

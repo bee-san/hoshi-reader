@@ -26,6 +26,7 @@ Names without an extension are searchable types, not necessarily filenames.
 | EPUB parsing, search text, counts | `epub/EpubBookParser.kt`, `epub/ReaderTextFilter.kt`, `app/src/main/rust/hoshiepub/` (repo root) | Rust/UniFFI parser boundary and Kotlin reader models |
 | Bookshelf, covers | `features/bookshelf/`, `BookCoverThumbnailStore` | Shelf UI/repository and persistent cover derivatives |
 | Reading statistics | `epub/BookStatisticsStore.kt`, `features/statistics/` | Session transactions, archives, aggregation and dashboard state |
+| Send reading to Michi | `features/michi/` | Michi address check, session-to-entry mapping, durable sent marks, background sending and its Settings page |
 | Reader lifecycle, progress, restore | `features/reader/ReaderWebView.kt`, `features/reader/ReaderChapterWebView.kt`, `features/reader/ReaderWebViewStateHolder.kt` | WebView attachment, document generations, navigation and accepted position |
 | Reader page turns | `ReaderPageTurnHost`, `ReaderPageTurnTouchListener`, `ReaderPageSheet`, `ReaderPageTurnRenderer`, `ReaderPageSnapshot`, `ReaderChapterPreview` in `features/reader/` | Single-page drag, reversible preview, drawing and handoff to navigation |
 | Reader page counts and position labels | `ReaderPageCounter`, `ReaderPageMeasurementCoordinator`, `ReaderPageMeasurementScheduler`, `ReaderPageMeasurer`, `ReaderPageMeasurementResources`, `ReaderPageIndex`, `ReaderPageCountRepository` in `features/reader/` | Reader-scoped measurement, layout cache and character/page conversion |
@@ -661,6 +662,9 @@ Validation guidance and failure injection methods are in
   selected period and its immediate neighbors. It reuses prepared periods
   while the snapshot, goal, statistics day and locale match. The dashboard
   updates the date, totals and books together when the chart settles.
+  Finished books come from library metadata, looked-up words from
+  `DictionaryLookupHistory`, and cards made from `CardsMadeStore`, which records
+  a count only after Anki confirms each card and never for queued or failed notes.
   Repeated arrow taps adjust a single destination. A cancelled swipe
   preserves the selected bucket.
   `StatisticsBookViewModel` groups live sessions by `StatisticsDay.date` with

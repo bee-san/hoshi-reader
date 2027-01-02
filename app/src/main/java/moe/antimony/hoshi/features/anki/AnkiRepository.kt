@@ -14,6 +14,8 @@ import moe.antimony.hoshi.features.audio.LocalAudioFile
 import moe.antimony.hoshi.features.audio.LocalAudioRepository
 import moe.antimony.hoshi.features.audio.LocalAudioResolver
 import moe.antimony.hoshi.features.dictionary.DictionaryMutationCoordinator
+import moe.antimony.hoshi.features.statistics.CardsMadeRecords
+import moe.antimony.hoshi.features.statistics.NoOpCardsMadeRecords
 import moe.antimony.hoshi.ui.UiText
 import moe.antimony.hoshi.ui.ErrorDiagnosticEvents
 import moe.antimony.hoshi.ui.withErrorDetails
@@ -54,6 +56,7 @@ internal class AnkiRepository(
     dictionaryChangeVersions: Flow<Long> = flowOf(0L),
     private val wordAudioDownloader: AnkiWordAudioDownloader = AnkiWordAudioDownloader(),
     private val io: CoroutineDispatcher = Dispatchers.IO,
+    private val cardsMade: CardsMadeRecords = NoOpCardsMadeRecords,
 ) {
     private val miningWrites = Mutex()
     private val sending = Mutex()
@@ -156,6 +159,7 @@ internal class AnkiRepository(
                     )
                     if (!added) throw IOException("AnkiConnect did not confirm card creation")
                     withContext(NonCancellable) { queue.remove(note.id) }
+                    recordCardMade()
                     sent = true
                 } catch (error: CancellationException) {
                     throw error
@@ -190,6 +194,16 @@ internal class AnkiRepository(
         }
     }
 
+    /** Counts a card only after Anki confirmed it; counting must never fail the add itself. */
+    private suspend fun recordCardMade() {
+        withContext(NonCancellable) {
+            runCatching { cardsMade.record(System.currentTimeMillis()) }
+                .onFailure { error ->
+                    ErrorDiagnosticEvents.buffer.record(UiText.Resource(R.string.statistics_operation_failed), error)
+                }
+        }
+    }
+
     @Inject
     constructor(
         @ApplicationContext context: Context,
@@ -199,6 +213,7 @@ internal class AnkiRepository(
         dictionaryRepository: DictionaryRepository,
         dictionaryMutationCoordinator: DictionaryMutationCoordinator,
         wordAudioDownloader: AnkiWordAudioDownloader,
+        cardsMade: CardsMadeRecords,
         @IoDispatcher io: CoroutineDispatcher,
     ) : this(
         context = context,
@@ -220,6 +235,7 @@ internal class AnkiRepository(
         dictionaryChangeVersions = dictionaryMutationCoordinator.state.map { it.completedChangeVersion }.distinctUntilChanged(),
         wordAudioDownloader = wordAudioDownloader,
         io = io,
+        cardsMade = cardsMade,
     )
 
     internal constructor(
@@ -233,6 +249,7 @@ internal class AnkiRepository(
         loadTermDictionaries: () -> List<AnkiTermDictionary> = { emptyList() },
         dictionaryChangeVersions: Flow<Long> = flowOf(0L),
         ankiDroidBackendFactory: (AnkiDroidClient) -> AnkiBackend = { backend },
+        cardsMade: CardsMadeRecords = NoOpCardsMadeRecords,
     ) : this(
         context = context,
         ankiDroidBackendFactory = ankiDroidBackendFactory,
@@ -242,6 +259,7 @@ internal class AnkiRepository(
         loadDictionaryMedia = { null },
         loadTermDictionaries = loadTermDictionaries,
         dictionaryChangeVersions = dictionaryChangeVersions,
+        cardsMade = cardsMade,
     )
 
     val settings: Flow<AnkiSettings> = settingsRepository.settings
@@ -524,6 +542,7 @@ internal class AnkiRepository(
                 settings.duplicateScope, settings.checkDuplicatesAcrossAllModels)
         }
         if (added) {
+            recordCardMade()
             try {
                 coroutineContext.ensureActive()
                 if (settings.ankiDroidForceSync) activeBackend.sync()

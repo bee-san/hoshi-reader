@@ -28,12 +28,16 @@ import moe.antimony.hoshi.features.bookshelf.bookshelfSettingsRepository
 import moe.antimony.hoshi.features.dictionary.DictionarySettingsRepository
 import moe.antimony.hoshi.features.dictionary.dictionarySettingsRepository
 import moe.antimony.hoshi.features.display.AppDisplaySettingsRepository
+import moe.antimony.hoshi.features.michi.MichiSettingsRepository
+import moe.antimony.hoshi.features.michi.michiSettingsRepository
 import moe.antimony.hoshi.features.display.appDisplaySettingsRepository
 import moe.antimony.hoshi.features.reader.ReaderSettingsRepository
 import moe.antimony.hoshi.features.reader.readerDisplaySettingsMigrationSource
 import moe.antimony.hoshi.features.reader.readerSettingsRepository
 import moe.antimony.hoshi.features.sasayaki.SasayakiSettingsRepository
 import moe.antimony.hoshi.features.sasayaki.sasayakiSettingsRepository
+import moe.antimony.hoshi.features.statistics.CardsMadeRecords
+import moe.antimony.hoshi.features.statistics.CardsMadeStore
 import moe.antimony.hoshi.features.statistics.StatisticsSettingsRepository
 import moe.antimony.hoshi.features.statistics.statisticsSettingsRepository
 import moe.antimony.hoshi.features.sync.DriveSyncDataSource
@@ -135,6 +139,10 @@ internal object HoshiAppModule {
 
     @Provides
     @Singleton
+    fun provideCardsMadeRecords(store: CardsMadeStore): CardsMadeRecords = store
+
+    @Provides
+    @Singleton
     fun provideDictionarySettingsRepository(
         @ApplicationContext context: Context,
         profileRepository: ProfileRepository,
@@ -192,6 +200,11 @@ internal object HoshiAppModule {
     @Singleton
     fun provideStatisticsSettingsRepository(@ApplicationContext context: Context): StatisticsSettingsRepository =
         context.statisticsSettingsRepository()
+
+    @Provides
+    @Singleton
+    fun provideMichiSettingsRepository(@ApplicationContext context: Context): MichiSettingsRepository =
+        context.michiSettingsRepository()
 
     @Provides
     @Singleton

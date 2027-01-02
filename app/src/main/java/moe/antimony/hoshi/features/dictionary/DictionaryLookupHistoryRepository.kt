@@ -50,6 +50,8 @@ internal interface DictionaryLookupHistory {
     fun dismissOperationError()
 }
 
+internal const val DictionaryLookupHistoryMaxEntries = 1_000
+
 /** Original submissions only. Reader and popup navigation must never write to this owner. */
 internal class DictionaryLookupHistoryRepository(
     private val dataStore: DataStore<Preferences>,
@@ -76,7 +78,7 @@ internal class DictionaryLookupHistoryRepository(
                             val next = when (command) {
                                 is Command.Record -> {
                                     val others = current.filterNot { it.text == command.entry.text }
-                                    (listOf(command.entry) + others).take(MaxEntries)
+                                    (listOf(command.entry) + others).take(DictionaryLookupHistoryMaxEntries)
                                 }
                                 is Command.Delete -> current.filterNot { it.text == command.text }
                                 Command.Clear -> emptyList()
@@ -127,7 +129,6 @@ internal class DictionaryLookupHistoryRepository(
     }
 
     private companion object {
-        const val MaxEntries = 1_000
         val LegacyEntriesKey = stringPreferencesKey("entries")
         val DatedEntriesKey = stringPreferencesKey("dated_entries")
     }

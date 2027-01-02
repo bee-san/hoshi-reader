@@ -225,7 +225,7 @@ class GitHubReleaseUpdateRepositoryTest {
             """
             {
               "tag_name": "v0.3.5",
-              "html_url": "https://github.com/bee-san/Hoshi-Reader-Android/releases/tag/v0.3.5",
+              "html_url": "https://github.com/bee-san/hoshi-reader/releases/tag/v0.3.5",
               "assets": [
                 {
                   "name": "Hoshi-Reader-v0.3.5-arm64-v8a.apk",
@@ -254,14 +254,14 @@ class GitHubReleaseUpdateRepositoryTest {
     fun fallsBackToMirroredLatestReleaseAndPrefersMirroredDownloads() = runBlocking {
         val client = FakeGitHubHttpClient(
             responses = mapOf(
-                "https://ghproxy.vip/https://api.github.com/repos/bee-san/Hoshi-Reader-Android/releases/latest" to """
+                "https://ghproxy.vip/https://api.github.com/repos/bee-san/hoshi-reader/releases/latest" to """
                     {
                       "tag_name": "v0.3.5",
-                      "html_url": "https://github.com/bee-san/Hoshi-Reader-Android/releases/tag/v0.3.5",
+                      "html_url": "https://github.com/bee-san/hoshi-reader/releases/tag/v0.3.5",
                       "assets": [
                         {
                           "name": "Hoshi-Reader-v0.3.5-arm64-v8a.apk",
-                          "browser_download_url": "https://github.com/bee-san/Hoshi-Reader-Android/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk"
+                          "browser_download_url": "https://github.com/bee-san/hoshi-reader/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk"
                         }
                       ]
                     }
@@ -278,15 +278,15 @@ class GitHubReleaseUpdateRepositoryTest {
         assertEquals(
             listOf(
                 GitHubReleaseUpdateRepository.LatestReleaseUrl,
-                "https://ghproxy.vip/https://api.github.com/repos/bee-san/Hoshi-Reader-Android/releases/latest",
+                "https://ghproxy.vip/https://api.github.com/repos/bee-san/hoshi-reader/releases/latest",
             ),
             client.requestedUrls.take(2),
         )
         assertEquals(
-            "https://gh-proxy.com/https://github.com/bee-san/Hoshi-Reader-Android/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk",
+            "https://gh-proxy.com/https://github.com/bee-san/hoshi-reader/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk",
             update.downloadUrl,
         )
-        assertTrue(update.fallbackDownloadUrls.contains("https://github.com/bee-san/Hoshi-Reader-Android/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk"))
+        assertTrue(update.fallbackDownloadUrls.contains("https://github.com/bee-san/hoshi-reader/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk"))
     }
 
     @Test
@@ -296,11 +296,11 @@ class GitHubReleaseUpdateRepositoryTest {
                 GitHubReleaseUpdateRepository.LatestReleaseUrl to """
                     {
                       "tag_name": "v0.3.5",
-                      "html_url": "https://github.com/bee-san/Hoshi-Reader-Android/releases/tag/v0.3.5",
+                      "html_url": "https://github.com/bee-san/hoshi-reader/releases/tag/v0.3.5",
                       "assets": [
                         {
                           "name": "Hoshi-Reader-v0.3.5-arm64-v8a.apk",
-                          "browser_download_url": "https://github.com/bee-san/Hoshi-Reader-Android/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk"
+                          "browser_download_url": "https://github.com/bee-san/hoshi-reader/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk"
                         }
                       ]
                     }
@@ -313,10 +313,10 @@ class GitHubReleaseUpdateRepositoryTest {
 
         requireNotNull(update)
         assertEquals(
-            "https://github.com/bee-san/Hoshi-Reader-Android/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk",
+            "https://github.com/bee-san/hoshi-reader/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk",
             update.downloadUrl,
         )
-        assertTrue(update.fallbackDownloadUrls.contains("https://gh-proxy.com/https://github.com/bee-san/Hoshi-Reader-Android/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk"))
+        assertTrue(update.fallbackDownloadUrls.contains("https://gh-proxy.com/https://github.com/bee-san/hoshi-reader/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk"))
     }
 
     @Test
@@ -325,21 +325,21 @@ class GitHubReleaseUpdateRepositoryTest {
             versionName = "0.3.5",
             releaseUrl = "https://example.com/releases/tag/v0.3.5",
             assetName = "Hoshi-Reader-v0.3.5-arm64-v8a.apk",
-            downloadUrl = "https://github.com/bee-san/Hoshi-Reader-Android/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk",
+            downloadUrl = "https://github.com/bee-san/hoshi-reader/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk",
             fallbackDownloadUrls = listOf(
-                "https://gh-proxy.com/https://github.com/bee-san/Hoshi-Reader-Android/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk",
-                "https://gh.llkk.cc/https://github.com/bee-san/Hoshi-Reader-Android/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk",
+                "https://gh-proxy.com/https://github.com/bee-san/hoshi-reader/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk",
+                "https://gh.llkk.cc/https://github.com/bee-san/hoshi-reader/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk",
             ),
             sha256 = null,
         )
 
         assertEquals(update.downloadUrl, update.downloadUrlAfterFailed(null))
         assertEquals(
-            "https://gh-proxy.com/https://github.com/bee-san/Hoshi-Reader-Android/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk",
+            "https://gh-proxy.com/https://github.com/bee-san/hoshi-reader/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk",
             update.downloadUrlAfterFailed(update.downloadUrl),
         )
         assertEquals(
-            "https://gh.llkk.cc/https://github.com/bee-san/Hoshi-Reader-Android/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk",
+            "https://gh.llkk.cc/https://github.com/bee-san/hoshi-reader/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk",
             update.downloadUrlAfterFailed(update.fallbackDownloadUrls.first()),
         )
     }
@@ -406,7 +406,7 @@ class GitHubReleaseUpdateRepositoryTest {
     @Test
     fun updateChecksReadReleasesFromOurFork() {
         assertEquals(
-            "https://api.github.com/repos/bee-san/Hoshi-Reader-Android/releases/latest",
+            "https://api.github.com/repos/bee-san/hoshi-reader/releases/latest",
             GitHubReleaseUpdateRepository.LatestReleaseUrl,
         )
     }
@@ -416,11 +416,11 @@ class GitHubReleaseUpdateRepositoryTest {
         fun releaseJson(extra: String = "") = """
             {
               "tag_name": "v0.3.5",
-              "html_url": "https://github.com/bee-san/Hoshi-Reader-Android/releases/tag/v0.3.5",
+              "html_url": "https://github.com/bee-san/hoshi-reader/releases/tag/v0.3.5",
               "assets": [
                 {
                   "name": "Hoshi-Reader-v0.3.5-arm64-v8a.apk",
-                  "browser_download_url": "https://github.com/bee-san/Hoshi-Reader-Android/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk"
+                  "browser_download_url": "https://github.com/bee-san/hoshi-reader/releases/download/v0.3.5/Hoshi-Reader-v0.3.5-arm64-v8a.apk"
                 }
               ]$extra
             }

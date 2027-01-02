@@ -17,6 +17,7 @@ import androidx.compose.material.icons.rounded.ArrowCircleDown
 import androidx.compose.material.icons.rounded.ArrowCircleUp
 import androidx.compose.material.icons.rounded.ChevronLeft
 import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.TextFields
@@ -123,6 +124,15 @@ internal fun StatisticsReadingTimeSection(
                 stringResource(R.string.statistics_speed_value_format, formatStatisticsGroupedCount(summary.averageSpeedPerHour)),
             )
             if (!showTotal) {
+                val shortDatePattern = stringResource(R.string.statistics_history_short_date_pattern)
+                page.bestPaceDay?.let { best ->
+                    StatisticsSummaryRow(
+                        Icons.Rounded.EmojiEvents,
+                        stringResource(R.string.statistics_best_speed),
+                        stringResource(R.string.statistics_speed_value_format, formatStatisticsGroupedCount(best.speedPerHour)),
+                        supporting = formatStatisticsHistoryDate(best.date, today, shortDatePattern),
+                    )
+                }
                 StatisticsSummaryRow(Icons.Rounded.Schedule, stringResource(R.string.statistics_total_time), formatStatisticsDuration(summary.readingSeconds))
             }
         }
@@ -234,10 +244,16 @@ private fun StatisticsReadingTimeHeadline(duration: String, change: Double?, com
 }
 
 @Composable
-private fun StatisticsSummaryRow(icon: ImageVector, label: String, value: String) {
+internal fun StatisticsSummaryRow(
+    icon: ImageVector?,
+    label: String,
+    value: String,
+    supporting: String? = null,
+) {
     SettingsItem(
-        leadingContent = { Icon(icon, null) },
+        leadingContent = icon?.let { { Icon(it, null) } },
         headlineContent = { Text(label) },
+        supportingContent = supporting?.let { { Text(it, style = MaterialTheme.typography.bodySmall) } },
         trailingContent = {
             Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
         },

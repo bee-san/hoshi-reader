@@ -146,7 +146,7 @@ internal class GitHubReleaseUpdateRepository(
 
     companion object {
         const val LatestReleaseUrl =
-            "https://api.github.com/repos/bee-san/Hoshi-Reader-Android/releases/latest"
+            "https://api.github.com/repos/bee-san/hoshi-reader/releases/latest"
     }
 }
 

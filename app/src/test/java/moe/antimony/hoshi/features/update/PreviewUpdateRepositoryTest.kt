@@ -63,7 +63,7 @@ class PreviewUpdateRepositoryTest {
 
         assertEquals(PreviewLookup.None, repository.latest())
         assertEquals(
-            listOf("https://api.github.com/repos/bee-san/Hoshi-Reader-Android/releases?per_page=100&page=1"),
+            listOf("https://api.github.com/repos/bee-san/hoshi-reader/releases?per_page=100&page=1"),
             requested,
         )
     }

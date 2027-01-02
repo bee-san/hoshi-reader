@@ -4,8 +4,8 @@
 
 ![Platform](https://img.shields.io/badge/platform-Android-lightgrey)
 ![License](https://img.shields.io/badge/license-GPLv3-blue)
-[![Download](https://img.shields.io/github/downloads/bee-san/Hoshi-Reader-Android/total?label=download)](https://github.com/bee-san/Hoshi-Reader-Android/releases)
-[![Latest download](https://img.shields.io/github/downloads/bee-san/Hoshi-Reader-Android/latest/total?label=latest%20download)](https://github.com/bee-san/Hoshi-Reader-Android/releases/latest)
+[![Download](https://img.shields.io/github/downloads/bee-san/hoshi-reader/total?label=download)](https://github.com/bee-san/hoshi-reader/releases)
+[![Latest download](https://img.shields.io/github/downloads/bee-san/hoshi-reader/latest/total?label=latest%20download)](https://github.com/bee-san/hoshi-reader/releases/latest)
 
 [English](README.md) | **简体中文**
 
@@ -99,7 +99,7 @@ Hoshi Reader Android 是一款面向日语、英语、汉语与韩语沉浸学�
 
 ## 下载 Hoshi Reader Android APK
 
-请从本分支的 [GitHub Releases](https://github.com/bee-san/Hoshi-Reader-Android/releases/latest) 下载最新的 Hoshi Reader Android APK。
+请从本分支的 [GitHub Releases](https://github.com/bee-san/hoshi-reader/releases/latest) 下载最新的 Hoshi Reader Android APK。
 
 Hoshi Reader Android 需要 Android 8.0 或更高版本。
 
@@ -115,7 +115,7 @@ App 交互指南可以参考这篇 Hoshi Reader iOS 使用文档：[Hoshi Reader
 
 ## 功能请求
 
-请在本仓库的 [Issues](https://github.com/bee-san/Hoshi-Reader-Android/issues) 提出建议，并描述你的阅读场景。
+请在本仓库的 [Issues](https://github.com/bee-san/hoshi-reader/issues) 提出建议，并描述你的阅读场景。
 
 ## 支持开发
 
