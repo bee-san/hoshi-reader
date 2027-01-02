@@ -52,6 +52,22 @@ class PreviewUpdateRepositoryTest {
         assertTrue(error!!.message.orEmpty().contains("git/ref/tags/$tag"))
     }
 
+    @Test fun previewChecksReadReleasesFromOurFork() = runTest {
+        val requested = mutableListOf<String>()
+        val repository = GitHubPreviewRepository(client = object : GitHubHttpClient {
+            override fun get(url: String, headers: Map<String, String>): String {
+                requested += url
+                return "[]"
+            }
+        }, apiMirrorPrefixes = emptyList(), supportedAbis = listOf("arm64-v8a"))
+
+        assertEquals(PreviewLookup.None, repository.latest())
+        assertEquals(
+            listOf("https://api.github.com/repos/bee-san/hoshi-reader/releases?per_page=100&page=1"),
+            requested,
+        )
+    }
+
     private fun repository(payload: String, abis: List<String> = listOf("arm64-v8a")) =
         GitHubPreviewRepository(client = object : GitHubHttpClient {
             override fun get(url: String, headers: Map<String, String>) =

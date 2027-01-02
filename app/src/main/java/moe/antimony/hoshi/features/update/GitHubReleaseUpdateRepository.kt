@@ -39,6 +39,8 @@ internal data class GitHubRelease(
     val tagName: String,
     val htmlUrl: String,
     val assets: List<GitHubReleaseAsset>,
+    val prerelease: Boolean = false,
+    val draft: Boolean = false,
 )
 
 internal data class GitHubReleaseAsset(
@@ -75,6 +77,7 @@ internal fun GitHubRelease.availableUpdateOrNull(
     currentVersionName: String,
     supportedAbis: List<String>,
 ): AvailableUpdate? {
+    if (prerelease || draft) return null
     val releaseVersion = AppVersion.parse(tagName) ?: return null
     val currentVersion = AppVersion.parse(currentVersionName) ?: return null
     if (releaseVersion <= currentVersion) return null
@@ -143,7 +146,7 @@ internal class GitHubReleaseUpdateRepository(
 
     companion object {
         const val LatestReleaseUrl =
-            "https://api.github.com/repos/HuangAntimony/Hoshi-Reader-Android/releases/latest"
+            "https://api.github.com/repos/bee-san/hoshi-reader/releases/latest"
     }
 }
 
@@ -222,6 +225,8 @@ internal object GitHubReleaseJson {
         return GitHubRelease(
             tagName = release.tagName,
             htmlUrl = release.htmlUrl,
+            prerelease = release.prerelease,
+            draft = release.draft,
             assets = release.assets.map { asset ->
                 GitHubReleaseAsset(
                     name = asset.name,
@@ -237,6 +242,8 @@ internal object GitHubReleaseJson {
 private data class GitHubReleaseResponse(
     @SerialName("tag_name") val tagName: String,
     @SerialName("html_url") val htmlUrl: String,
+    val prerelease: Boolean = false,
+    val draft: Boolean = false,
     val assets: List<GitHubReleaseAssetResponse> = emptyList(),
 )
 
