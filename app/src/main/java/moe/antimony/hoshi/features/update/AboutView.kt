@@ -47,7 +47,8 @@ import moe.antimony.hoshi.features.settings.settingsSegment
 import moe.antimony.hoshi.features.settings.SettingsSection
 import moe.antimony.hoshi.features.settings.SettingsNavigationRow
 
-private const val GitHubRepositoryUrl = "https://github.com/HuangAntimony/Hoshi-Reader-Android"
+private const val GitHubRepositoryUrl = "https://github.com/bee-san/hoshi-reader"
+private const val UpstreamRepositoryUrl = "https://github.com/HuangAntimony/Hoshi-Reader-Android"
 
 @Composable
 internal fun AboutScreen(
@@ -165,7 +166,10 @@ internal fun AboutScreen(
                 }
             }
             item {
-                SettingsSection(title = stringResource(R.string.about_updates)) {
+                SettingsSection(
+                    title = stringResource(R.string.about_updates),
+                    footer = stringResource(R.string.about_updates_footer),
+                ) {
                     AboutRow(
                         title = stringResource(R.string.about_check_updates),
                         detail = if (checkState == AboutUpdateCheckState.Idle && actionableRecord == null) null
@@ -238,7 +242,10 @@ internal fun AboutScreen(
                 }
             }
             item {
-                SettingsSection(title = stringResource(R.string.about_project)) {
+                SettingsSection(
+                    title = stringResource(R.string.about_project),
+                    footer = stringResource(R.string.about_project_footer),
+                ) {
                     AboutLinkRow(
                         label = stringResource(R.string.about_android_project),
                         url = GitHubRepositoryUrl,
@@ -246,6 +253,7 @@ internal fun AboutScreen(
                         supportingText = stringResource(R.string.about_star_project),
                     )
                     AboutLinkRow(stringResource(R.string.settings_report_issue), "$GitHubRepositoryUrl/issues", openLink)
+                    AboutLinkRow(stringResource(R.string.about_upstream_project), UpstreamRepositoryUrl, openLink)
                 }
             }
             item {

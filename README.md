@@ -4,14 +4,16 @@
 
 ![Platform](https://img.shields.io/badge/platform-Android-lightgrey)
 ![License](https://img.shields.io/badge/license-GPLv3-blue)
-[![Download](https://img.shields.io/github/downloads/HuangAntimony/Hoshi-Reader-Android/total?label=download)](https://github.com/HuangAntimony/Hoshi-Reader-Android/releases)
-[![Latest download](https://img.shields.io/github/downloads/HuangAntimony/Hoshi-Reader-Android/latest/total?label=latest%20download)](https://github.com/HuangAntimony/Hoshi-Reader-Android/releases/latest)
+[![Download](https://img.shields.io/github/downloads/bee-san/hoshi-reader/total?label=download)](https://github.com/bee-san/hoshi-reader/releases)
+[![Latest download](https://img.shields.io/github/downloads/bee-san/hoshi-reader/latest/total?label=latest%20download)](https://github.com/bee-san/hoshi-reader/releases/latest)
 
 **English** | [简体中文](README.zh-CN.md)
 
 Hoshi Reader Android is an EPUB reader for Japanese, English, Chinese, and Korean immersion, with Yomitan lookup, Anki card creation, audiobook read-along, text-to-speech, and e-ink display options.
 
 This project brings [Hoshi Reader](https://github.com/Manhhao/Hoshi-Reader) to Android with native UI and Android-specific features.
+
+> **Fork note:** This is a fork of [HuangAntimony/Hoshi-Reader-Android](https://github.com/HuangAntimony/Hoshi-Reader-Android), maintained by [bee-san](https://github.com/bee-san) under the same GPL-3.0 license. Builds released here are signed with our own key and the app updates itself from this fork's releases. All original credits and copyright belong to HuangAntimony and the upstream contributors.
 
 <table>
   <tr>
@@ -97,7 +99,7 @@ This project brings [Hoshi Reader](https://github.com/Manhhao/Hoshi-Reader) to A
 
 ## Download Hoshi Reader Android APK
 
-Download the latest Hoshi Reader Android APK from [GitHub Releases](https://github.com/HuangAntimony/Hoshi-Reader-Android/releases/latest).
+Download the latest Hoshi Reader Android APK from this fork's [GitHub Releases](https://github.com/bee-san/hoshi-reader/releases/latest).
 
 Hoshi Reader Android requires Android 8.0 or later.
 
@@ -108,11 +110,11 @@ See [docs/CHANGELOG.md](docs/CHANGELOG.md) for released changes and work under U
 
 ## Feature Requests
 
-Submit ideas and describe your reading use case in this repository's [Issues](https://github.com/HuangAntimony/Hoshi-Reader-Android/issues).
+Submit ideas and describe your reading use case in this repository's [Issues](https://github.com/bee-san/hoshi-reader/issues).
 
 ## Support Development
 
-If Hoshi helps your reading, you can support development through [GitHub Sponsors](https://github.com/sponsors/HuangAntimony) or [Ko-fi](https://ko-fi.com/huangantimony).
+If Hoshi helps your reading, you can support the original project through [GitHub Sponsors](https://github.com/sponsors/HuangAntimony) or [Ko-fi](https://ko-fi.com/huangantimony).
 
 ## Privacy And Data
 
@@ -122,7 +124,7 @@ Hoshi Google Drive sync uses Google Play Services sign-in, with browser OAuth wh
 
 ## Attribution
 
-Hoshi Reader Android builds on this ecosystem:
+Hoshi Reader Android builds on this ecosystem and was started by [HuangAntimony](https://github.com/HuangAntimony/Hoshi-Reader-Android):
 
 - [Hoshi Reader iOS](https://github.com/Manhhao/Hoshi-Reader) as the reference implementation.
 - [hoshidicts](https://github.com/Manhhao/hoshidicts) and [hoshidicts-kotlin-bridge](https://github.com/Manhhao/hoshidicts-kotlin-bridge) for Yomitan dictionary support.

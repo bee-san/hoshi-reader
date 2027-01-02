@@ -4,14 +4,16 @@
 
 ![Platform](https://img.shields.io/badge/platform-Android-lightgrey)
 ![License](https://img.shields.io/badge/license-GPLv3-blue)
-[![Download](https://img.shields.io/github/downloads/HuangAntimony/Hoshi-Reader-Android/total?label=download)](https://github.com/HuangAntimony/Hoshi-Reader-Android/releases)
-[![Latest download](https://img.shields.io/github/downloads/HuangAntimony/Hoshi-Reader-Android/latest/total?label=latest%20download)](https://github.com/HuangAntimony/Hoshi-Reader-Android/releases/latest)
+[![Download](https://img.shields.io/github/downloads/bee-san/hoshi-reader/total?label=download)](https://github.com/bee-san/hoshi-reader/releases)
+[![Latest download](https://img.shields.io/github/downloads/bee-san/hoshi-reader/latest/total?label=latest%20download)](https://github.com/bee-san/hoshi-reader/releases/latest)
 
 [English](README.md) | **简体中文**
 
 Hoshi Reader Android 是一款面向日语、英语、汉语与韩语沉浸学习的 EPUB 阅读器，集成 Yomitan 辞典查词、Anki 制卡、有声书跟读和 TTS 朗读，并针对墨水屏优化。
 
 本项目将 [Hoshi Reader](https://github.com/Manhhao/Hoshi-Reader) 带到 Android，提供原生界面和 Android 专属功能。
+
+> **分支说明：** 本项目是 [HuangAntimony/Hoshi-Reader-Android](https://github.com/HuangAntimony/Hoshi-Reader-Android) 的分支，由 [bee-san](https://github.com/bee-san) 维护，同样使用 GPL-3.0 许可证。这里发布的安装包由本分支自行签名，App 也从本分支的发布更新。所有原有鸣谢与版权归 HuangAntimony 及上游贡献者所有。
 
 <table>
   <tr>
@@ -97,7 +99,7 @@ Hoshi Reader Android 是一款面向日语、英语、汉语与韩语沉浸学�
 
 ## 下载 Hoshi Reader Android APK
 
-请从 [GitHub Releases](https://github.com/HuangAntimony/Hoshi-Reader-Android/releases/latest) 下载最新的 Hoshi Reader Android APK。
+请从本分支的 [GitHub Releases](https://github.com/bee-san/hoshi-reader/releases/latest) 下载最新的 Hoshi Reader Android APK。
 
 Hoshi Reader Android 需要 Android 8.0 或更高版本。
 
@@ -113,11 +115,11 @@ App 交互指南可以参考这篇 Hoshi Reader iOS 使用文档：[Hoshi Reader
 
 ## 功能请求
 
-请在本仓库的 [Issues](https://github.com/HuangAntimony/Hoshi-Reader-Android/issues) 提出建议，并描述你的阅读场景。
+请在本仓库的 [Issues](https://github.com/bee-san/hoshi-reader/issues) 提出建议，并描述你的阅读场景。
 
 ## 支持开发
 
-如果 Hoshi 对你的阅读有帮助，欢迎通过 [GitHub Sponsors](https://github.com/sponsors/HuangAntimony)、[Ko-fi](https://ko-fi.com/huangantimony) 或微信赞赏支持开发。
+如果 Hoshi 对你的阅读有帮助，欢迎通过 [GitHub Sponsors](https://github.com/sponsors/HuangAntimony)、[Ko-fi](https://ko-fi.com/huangantimony) 或微信赞赏支持原项目开发。
 
 <details>
 <summary>微信赞赏</summary>
@@ -136,7 +138,7 @@ Hoshi Google Drive 同步使用 Google Play Services 登录，不可用时使用
 
 ## 鸣谢
 
-Hoshi Reader Android 基于以下生态：
+Hoshi Reader Android 基于以下生态，原项目由 [HuangAntimony](https://github.com/HuangAntimony/Hoshi-Reader-Android) 发起：
 
 - [Hoshi Reader iOS](https://github.com/Manhhao/Hoshi-Reader)：参考实现。
 - [hoshidicts](https://github.com/Manhhao/hoshidicts) 及 [hoshidicts-kotlin-bridge](https://github.com/Manhhao/hoshidicts-kotlin-bridge)：Yomitan 辞典支持。

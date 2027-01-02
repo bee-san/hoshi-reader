@@ -833,10 +833,11 @@
     <string name="about_update_downloading">An update is downloading.</string>
     <string name="about_update_downloaded_format" comment="About update status, intentionally matching downloaded update prompt message.">Update %1$s has been downloaded.</string>
     <string name="about_update_last_download_failed">The last update download failed.</string>
-    <string name="about_update_check_github">Check GitHub Releases for a newer Hoshi Reader APK.</string>
-    <string name="about_update_checking_github">Checking GitHub Releases…</string>
+    <string name="about_update_check_github">Check this fork’s releases for a newer Hoshi Reader build.</string>
+    <string name="about_update_checking_github">Checking for a newer build…</string>
     <string name="about_update_latest">You are running the latest version.</string>
-    <string name="about_update_no_matching_apk">A newer release was found, but it does not include a single matching APK.</string>
+    <string name="about_update_no_matching_apk">A newer release was found, but it has no build for this device.</string>
+    <string name="about_updates_footer">Updates are built and released from this fork, not from the original project.</string>
     <string name="about_update_downloading_format">Downloading update %1$s.</string>
     <string name="about_update_already_downloading_format">Update %1$s is already downloading.</string>
     <string name="about_update_already_downloaded_format">Update %1$s has already been downloaded.</string>
@@ -1367,7 +1368,9 @@
     <string name="preview_downloaded">Preview downloaded and ready to install.</string>
 
     <string name="about_project">Project</string>
+    <string name="about_project_footer">A fork of Hoshi Reader Android, originally made by HuangAntimony.</string>
     <string name="about_android_project">Hoshi Reader Android</string>
+    <string name="about_upstream_project">Original project by HuangAntimony</string>
     <string name="about_ios_project">Hoshi Reader iOS</string>
     <string name="about_support">Donate</string>
     <string name="about_support_footer">If Hoshi is useful to you, consider supporting its development.</string>
